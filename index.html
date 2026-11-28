@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORLD VOICE - V10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;padding-bottom:90px}
+.top{background:#111;border-bottom:2px solid #D4AF37;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+.top h1{color:#D4AF37;font-size:22px;letter-spacing:2px}
+.top p{color:#aaa;font-size:12px}
+.gold{background:linear-gradient(135deg,#D4AF37,#FFD700);color:#000;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;width:100%;cursor:pointer;margin-top:10px}
+.card{background:#111;border:1px solid #D4AF37;border-radius:15px;padding:15px;margin:12px}
+.card h3{color:#D4AF37;margin-bottom:8px}
+.small{color:#bbb;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{background:#1a1a1a;border:1px solid #D4AF37;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:10px}
+.game img{width:100%;height:90px;object-fit:cover}
+.game b{color:#FFD700;display:block;margin:6px 0}
+.btn{background:#D4AF37;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.btn2{background:#222;color:#FFD700;border:1px solid #D4AF37;padding:8px 12px;border-radius:20px;cursor:pointer}
+input,select,textarea{width:100%;background:#000;color:#fff;border:1px solid #D4AF37;border-radius:10px;padding:11px;margin:6px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:2px solid #D4AF37;display:flex;justify-content:space-around;padding:10px 0}
+.nav button{background:none;border:none;color:#D4AF37;font-size:13px;cursor:pointer}
+.nav button.active{color:#FFD700;font-weight:bold}
+.page{display:none;padding:5px}.page.active{display:block}
+.badge{background:#D4AF37;color:#000;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:20px;overflow:auto}
+.modal .box{background:#111;border:2px solid #D4AF37;border-radius:15px;padding:18px}
+.cookie{position:fixed;bottom:70px;left:10px;right:10px;background:#111;border:2px solid #D4AF37;border-radius:12px;padding:12px;z-index:98}
+.terms-list{line-height:1.7;font-size:13px;color:#ddd}
+.terms-list b{color:#FFD700}
+</style>
+</head>
+<body>
+
+<div class="top"><h1>👑 WORLD VOICE</h1><p>V10 • GOLD & BLACK • UPGRADEABLE</p></div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="card"><h3>👋 Welcome to WORLD VOICE</h3><p class="small">Voice • Friends • Live • Games • 195 Countries</p><button class="gold" onclick="show('guide')">📖 GUIDE - How To Use This App</button></div>
+  <div class="card"><h3>🎤 Create Post</h3><textarea placeholder="Say something... voice, text, picture"></textarea><button class="gold">Post Now</button></div>
+  <div class="card"><h3>🔥 Live Now</h3><p class="small">Manny - Lagos 🇳🇬 - 124 watching<br>Amara - Abuja - 89 watching</p><button class="btn" onclick="show('live')">Enter Live</button></div>
+  <div class="card"><h3>💰 Your Wallet</h3><p>Balance: <b style="color:#FFD700">1,240 Coins</b> • $12.40</p><p class="small">Creator 60% • Owner 40%</p><button class="btn" onclick="show('wallet')">Open Wallet</button></div>
+</div>
+
+<!-- DISCOVER -->
+<div id="discover" class="page">
+  <div class="card"><h3>🌍 Discover - 195 Countries</h3><input placeholder="Search people, country..."><p class="small">🇳🇬 Nigeria • 🇬🇭 Ghana • 🇺🇸 USA • 🇬🇧 UK • 🇮🇳 India • 🇰🇪 Kenya<br>Find friends from anywhere.</p></div>
+  <div class="card"><h3>👥 People Near You</h3><p class="small">John - Lagos <button class="btn2">Follow</button><br><br>Sarah - Abuja <button class="btn2">Follow</button></p></div>
+</div>
+
+<!-- CREATE / LIVE / GAMES -->
+<div id="live" class="page">
+  <div class="card"><h3>📡 Live Room - Group Game</h3><p class="small">5 people inside this group. Everybody fit play together.</p><p>🎙️ Manny is speaking... • 💬 32 comments</p><button class="gold" onclick="show('games')">🎮 Play Game For Group</button></div>
+  <div class="card"><h3>💬 Group Chat</h3><p class="small">Amara: Hello everybody! 👋<br>John: Who go win Voice Battle?</p><input placeholder="Type message..."><button class="btn">Send</button></div>
+</div>
+
+<div id="games" class="page">
+  <div class="card"><h3>🎮 Games With Pictures - Group Games</h3><p class="small">Pick game, everybody for group go join and play together.</p></div>
+  <div style="padding:0 12px" class="grid">
+    <div class="game"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400"><b>Truth or Dare</b><p class="small">Group • 5 Players</p><button class="btn" onclick="alert('Truth or Dare started! Group members go join now.')">Play</button></div>
+    <div class="game"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400"><b>Karaoke</b><p class="small">Group • Sing Battle</p><button class="btn" onclick="alert('Karaoke started! Group go vote who sing pass.')">Play</button></div>
+    <div class="game"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400"><b>Voice Battle</b><p class="small">Group • 1 vs 1</p><button class="btn" onclick="alert('Voice Battle started! Group go vote. Winner win coins.')">Play</button></div>
+    <div class="game"><img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?w=400"><b>Spin Wheel</b><p class="small">Group • Lucky Spin</p><button class="btn" onclick="alert('Spin Wheel! Everybody for group go spin.')">Play</button></div>
+    <div class="game"><img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400"><b>Lucky Dice</b><p class="small">Group • Roll Dice</p><button class="btn" onclick="alert('Lucky Dice! Roll and win coins.')">Play</button></div>
+    <div class="game"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400"><b>Music Quiz</b><p class="small">Group • Quiz</p><button class="btn" onclick="alert('Music Quiz started for group!')">Play</button></div>
+  </div>
+</div>
+
+<!-- WALLET -->
+<div id="wallet" class="page">
+  <div class="card"><h3>💰 Wallet</h3><p>Balance: <b style="color:#FFD700">1,240 Coins = $12.40</b></p><p class="small">Creator Share 60% • Owner Share 40%<br>Invite: $0.30 per friend</p><button class="gold" onclick="show('invite')">Invite Friends - Earn $0.30</button><button class="gold" style="background:#222;color:#FFD700;border:1px solid #D4AF37">Withdraw Money</button></div>
+  <div class="card"><h3>🎁 Send Gift</h3><p class="small">👑 Crown - 100 Coins • 🌹 Rose - 10 Coins • 💎 Diamond - 500 Coins</p><button class="btn">Send Gift</button></div>
+</div>
+
+<!-- INVITE -->
+<div id="invite" class="page">
+  <div class="card"><h3>📩 Invite Dashboard</h3><p class="small">Invite friends, earn $0.30 per friend. Your Code: <b style="color:#FFD700">2F3D4</b></p>
+  <button class="gold" onclick="alert('Opening Contacts...')">👥 From Contact</button>
+  <button class="gold" onclick="alert('Opening App Share...')">📘 From Facebook</button>
+  <button class="gold" onclick="alert('Opening App Share...')">🎵 From TikTok</button>
+  <button class="gold" onclick="alert('Opening App Share...')">👻 From Snapchat</button>
+  <button class="gold" onclick="alert('Opening WhatsApp...')">💬 From WhatsApp</button>
+  <button class="gold" style="background:#222;color:#FFD700;border:1px solid #D4AF37" onclick="alert('Link Copied: worldvoice.app/invite/2F3D4')">🔗 Copy Link</button></div>
+</div>
+
+<!-- OWNER - ONLY YOU -->
+<div id="owner" class="page">
+  <div class="card"><h3>👑 OWNER DASHBOARD - Only You</h3><p class="small">Total Users: 1,248 • Total Earnings: $1,240<br>Creator 60% • Owner 40%</p></div>
+  <div class="card"><h3>👥 Manage Users</h3><p class="small">John - Lagos <button class="btn2">Allow</button> <button class="btn2">Block</button> <button class="btn2">Reset Password</button><br><br>Sarah - Abuja <button class="btn2">Allow</button> <button class="btn2">Block</button> <button class="btn2">Reset Password</button></p></div>
+  <div class="card"><h3>📧 Owner Emails</h3><p class="small">mannyfunds8@gmail.com<br>a40550456@gmail.com</p></div>
+</div>
+
+<!-- GUIDE -->
+<div id="guide" class="page">
+  <div class="card"><h3>📖 GUIDE - How To Use WORLD VOICE</h3><p class="small"><b style="color:#FFD700">Step 1:</b> Home - See people voice<br><b style="color:#FFD700">Step 2:</b> Discover - Find friends from 195 countries<br><b style="color:#FFD700">Step 3:</b> Create - Post your voice, text, picture<br><b style="color:#FFD700">Step 4:</b> Live - Enter live room, talk, play game<br><b style="color:#FFD700">Step 5:</b> Games - Play with group, win coins<br><b style="color:#FFD700">Step 6:</b> Wallet - See your money and coins<br><b style="color:#FFD700">Step 7:</b> Invite - Invite friend, earn $0.30</p><button class="gold" onclick="show('home')">I Understand - Start Now</button></div>
+  <div class="card"><h3>❓ Help - Questions</h3><p class="small">How to post voice? Press Create > Post.<br>How to go Live? Press Live > Enter.<br>How to play game for group? Enter Live > Games > Play.<br>How to withdraw? Wallet > Withdraw.<br>How to invite? Invite > Pick app.</p></div>
+</div>
+
+<!-- SIGNUP / TERMS -->
+<div id="signup" class="page">
+  <div class="card"><h3>📝 Create Account</h3><input placeholder="Full Name"><input placeholder="Email"><input type="password" placeholder="Password"><label class="small"><input type="checkbox" style="width:auto"> I agree to <a href="#" onclick="openTerms();return false" style="color:#FFD700">Terms & Conditions</a> and <a href="#" onclick="openTerms();return false" style="color:#FFD700">Privacy Policy</a></label><button class="gold">Create Account</button><p class="small">If you want know Terms, press Terms & Conditions, e go show you full page.</p></div>
+</div>
+
+<div class="nav">
+  <button class="active" onclick="show('home',this)">🏠 Home</button>
+  <button onclick="show('discover',this)">🌍 Discover</button>
+  <button onclick="show('games',this)">🎮 Games</button>
+  <button onclick="show('wallet',this)">💰 Wallet</button>
+  <button onclick="show('owner',this)">👑 Owner</button>
+  <button onclick="show('signup',this)">📝 Join</button>
+</div>
+
+<!-- TERMS MODAL -->
+<div id="termsModal" class="modal"><div class="box"><h3 style="color:#FFD700">TERMS OF SERVICE - WORLD VOICE</h3><div class="terms-list">
+<p><b>1. Welcome to WORLD VOICE</b><br>Welcome, this app na for voice, friends, live, games. When you use am, you agree to these rules.</p><br>
+<p><b>2. Your Account</b><br>Use your real name, real age, real email. One person, one account. Keep your password secret. If you lie about age, we go block you.</p><br>
+<p><b>3. What You Can Post</b><br>You fit post voice, text, picture, live, games. Things wey good, funny, music, talk, prayer, learning.</p><br>
+<p><b>4. What You Cannot Post</b><br>You no fit post bad picture, bad voice, insult, fight, hate, lie, scam. If you post am, we go remove am.</p><br>
+<p><b>5. Gifts, Coins & Money</b><br>Coins, gifts, withdraw. Creator get 60%, Owner get 40%. Invite friend, you earn $0.30 per friend.</p><br>
+<p><b>6. If Your Account Is Hacked</b><br>If person hack your account, no fear. Press Forgot Password, or Contact Owner:<br>Email 1: mannyfunds8@gmail.com<br>Email 2: a40550456@gmail.com<br>Send your username and what happen, Owner go help you reset password and give you back account.</p><br>
+<p><b>7. How We Block Bad People</b><br>If person break rule, Owner go warn am first. If e do am again, Owner go block am for some days. If e still do am, Owner go block am forever.</p><br>
+<p><b>8. Privacy - How We Use Your Data</b><br>We use your data only to make app work - name, picture, country. We no go sell your data. We no go show your password to anybody.</p><br>
+<p><b>9. If You Break The Rules</b><br>Your post go comot, your coins fit comot, your account fit block. If you no agree, contact Owner.</p><br>
+<p><b>10. Changes To These Terms</b><br>If we change these terms one day, we go tell you before. If you continue to use app, e mean you agree.</p>
+</div><button class="gold" onclick="closeTerms()">Agree & Continue</button></div></div>
+
+<!-- COOKIES -->
+<div id="cookieBox" class="cookie"><b style="color:#FFD700">🍪 We use Cookies</b><p class="small">We use cookies to make your app work well, remember you, and show you better things.</p><button class="btn" onclick="document.getElementById('cookieBox').style.display='none'">Accept All</button> <button class="btn2" onclick="document.getElementById('cookieBox').style.display='none'">Decline</button> <button class="btn2" onclick="alert('Cookie Settings: Necessary - Always On, Preferences - On, Analytics - Off')">See Settings</button></div>
+
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}window.scrollTo(0,0)}
+function openTerms(){document.getElementById('termsModal').style.display='block'}
+function closeTerms(){document.getElementById('termsModal').style.display='none'}
+</script>
+</body>
+</html>
